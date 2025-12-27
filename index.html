@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الإعلانات</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 10px;
+    }
+
+    .ad {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .ad img {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .btns a, .btns button {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 5px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .edit {
+      background: orange;
+      color: white;
+    }
+
+    .delete {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📢 الإعلانات</h2>
+
+  <a href="add.html">➕ إضافة إعلان</a>
+  <hr>
+
+  <div id="ads"></div>
+
+  <script>
+    const ads = JSON.parse(localStorage.getItem("ads")) || [];
+    const container = document.getElementById("ads");
+
+    function renderAds() {
+      container.innerHTML = "";
+
+      if (ads.length === 0) {
+        container.innerHTML = "<p>❌ لا توجد إعلانات</p>";
+        return;
+      }
+
+      ads.forEach((ad, index) => {
+        container.innerHTML += `
+          <div class="ad">
+            <img src="${ad.img}">
+            <h3>${ad.title}</h3>
+            <p>${ad.desc}</p>
+            <p class="price">${ad.price} DH</p>
+
+            <div class="btns">
+              <a class="whatsapp"
+                 href="https://wa.me/${ad.whatsapp}"
+                 target="_blank">📱 واتساب</a>
+
+              <button class="edit" onclick="editAd(${index})">✏️ تعديل</button>
+              <button class="delete" onclick="deleteAd(${index})">🗑 حذف</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function deleteAd(index) {
+      if (confirm("واش متأكد تبغي تحيد الإعلان؟")) {
+        ads.splice(index, 1);
+        localStorage.setItem("ads", JSON.stringify(ads));
+        renderAds();
+      }
+    }
+
+    function editAd(index) {
+      localStorage.setItem("editIndex", index);
+      window.location.href = "add.html";
+    }
+
+    renderAds();
+  </script>
+
+</body>
+</html>

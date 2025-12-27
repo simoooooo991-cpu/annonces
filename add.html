@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إضافة إعلان</title>
+</head>
+<body>
+
+  <h2>إضافة / تعديل إعلان</h2>
+
+  <input type="text" id="title" placeholder="العنوان"><br><br>
+  <textarea id="desc" placeholder="الوصف"></textarea><br><br>
+  <input type="number" id="price" placeholder="السعر"><br><br>
+  <input type="text" id="img" placeholder="رابط الصورة"><br><br>
+
+  <!-- واتساب -->
+  <input type="text" id="whatsapp" placeholder="رقم واتساب مثال: 212612345678"><br><br>
+
+  <button onclick="saveAd()">💾 حفظ</button>
+
+  <script>
+    let ads = JSON.parse(localStorage.getItem("ads")) || [];
+    let editIndex = localStorage.getItem("editIndex");
+
+    // إلا كان تعديل، عمر الخانات
+    if (editIndex !== null) {
+      const ad = ads[editIndex];
+      document.getElementById("title").value = ad.title;
+      document.getElementById("desc").value = ad.desc;
+      document.getElementById("price").value = ad.price;
+      document.getElementById("img").value = ad.img;
+      document.getElementById("whatsapp").value = ad.whatsapp;
+    }
+
+    function saveAd() {
+      const ad = {
+        title: document.getElementById("title").value,
+        desc: document.getElementById("desc").value,
+        price: document.getElementById("price").value,
+        img: document.getElementById("img").value,
+        whatsapp: document.getElementById("whatsapp").value
+      };
+
+      if (editIndex !== null) {
+        ads[editIndex] = ad;
+        localStorage.removeItem("editIndex");
+      } else {
+        ads.push(ad);
+      }
+
+      localStorage.setItem("ads", JSON.stringify(ads));
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
